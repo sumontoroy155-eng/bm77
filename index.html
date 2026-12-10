@@ -1,0 +1,2193 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Betmun77 (bm77)</title>
+  <style>
+    :root {
+      --bg-void: #07080a;
+      --bg-surface: #101318;
+      --bg-elevated: #171c24;
+      --bg-input: #1e242e;
+      --gold: #f5b400;
+      --gold-light: #ffd54f;
+      --gold-dark: #c78d00;
+      --emerald: #00c853;
+      --crimson: #ff3b5c;
+      --violet: #9c27b0;
+      --text-primary: #f8fafc;
+      --text-secondary: #94a3b8;
+      --border: #252c38;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
+    }
+
+    body {
+      background-color: #040507;
+      color: var(--text-primary);
+      padding-bottom: 78px;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .app-shell {
+      max-width: 480px;
+      margin: 0 auto;
+      min-height: 100vh;
+      background: var(--bg-void);
+      border-left: 1px solid #161b22;
+      border-right: 1px solid #161b22;
+      position: relative;
+      box-shadow: 0 0 40px rgba(0, 0, 0, 0.85);
+    }
+
+    /* টপ নেভিগেশন বার */
+    .top-header {
+      background: rgba(16, 19, 24, 0.95);
+      backdrop-filter: blur(10px);
+      padding: 12px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+
+    .brand-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+    }
+
+    .brand-logo-icon {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, var(--gold-light), var(--gold-dark));
+      color: #000;
+      font-weight: 900;
+      font-size: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 10px rgba(245, 180, 0, 0.35);
+    }
+
+    .brand-name {
+      font-size: 19px;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      background: linear-gradient(90deg, #ffffff, var(--gold-light));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .brand-badge {
+      background: rgba(245, 180, 0, 0.15);
+      border: 1px solid rgba(245, 180, 0, 0.5);
+      color: var(--gold-light);
+      font-size: 10px;
+      font-weight: 800;
+      padding: 2px 6px;
+      border-radius: 4px;
+      text-transform: uppercase;
+    }
+
+    .wallet-pill {
+      background: var(--bg-elevated);
+      border: 1px solid rgba(245, 180, 0, 0.45);
+      border-radius: 999px;
+      padding: 4px 5px 4px 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--gold-light);
+    }
+
+    .plus-circle {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--gold-light), var(--gold));
+      color: #000;
+      border: none;
+      font-weight: 900;
+      font-size: 16px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* হিরো ব্যানার */
+    .hero-banner {
+      margin: 12px;
+      border-radius: 14px;
+      background: radial-gradient(circle at top right, #4a3500 0%, #1a1508 55%, #0f1217 100%);
+      border: 1px solid rgba(245, 180, 0, 0.4);
+      padding: 18px 16px;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .hero-tag {
+      display: inline-block;
+      background: var(--gold);
+      color: #000;
+      font-size: 10px;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+      letter-spacing: 0.5px;
+    }
+
+    .hero-title {
+      font-size: 19px;
+      font-weight: 800;
+      color: #fff;
+      line-height: 1.25;
+      margin-bottom: 4px;
+    }
+
+    .hero-sub {
+      font-size: 12px;
+      color: var(--gold-light);
+    }
+
+    .hero-emblem {
+      font-size: 36px;
+      font-weight: 900;
+      color: rgba(245, 180, 0, 0.22);
+      letter-spacing: -1px;
+      user-select: none;
+    }
+
+    /* নোটিশ বার */
+    .ticker-bar {
+      margin: 0 12px 12px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+    }
+
+    .ticker-text {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      color: #e2e8f0;
+    }
+
+    /* ক্যাটাগরি ট্যাব */
+    .cat-tabs {
+      display: flex;
+      gap: 8px;
+      padding: 0 12px 12px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .cat-tabs::-webkit-scrollbar {
+      display: none;
+    }
+
+    .cat-tab {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.2s;
+    }
+
+    .cat-tab.active {
+      background: linear-gradient(135deg, var(--gold-light), var(--gold));
+      color: #000;
+      border-color: var(--gold);
+      box-shadow: 0 3px 12px rgba(245, 180, 0, 0.25);
+    }
+
+    /* গেম কার্ড গ্রিড */
+    .section-title {
+      padding: 0 12px 10px;
+      font-size: 14px;
+      font-weight: 800;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      letter-spacing: 0.3px;
+    }
+
+    .games-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      padding: 0 12px 16px;
+    }
+
+    .game-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      position: relative;
+      cursor: pointer;
+      transition: transform 0.18s, border-color 0.18s;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .game-card:hover {
+      border-color: var(--gold);
+      transform: translateY(-2px);
+    }
+
+    .game-art {
+      height: 105px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      padding: 10px;
+    }
+
+    .art-aviator { background: linear-gradient(135deg, #2b0912, #6b1126, #14171f); }
+    .art-slots { background: linear-gradient(135deg, #2b1d02, #6e4b00, #16181f); }
+    .art-mines { background: linear-gradient(135deg, #06212e, #0c4a6e, #121720); }
+    .art-dice { background: linear-gradient(135deg, #1e0b36, #4c1d95, #141621); }
+    .art-color { background: linear-gradient(135deg, #05291a, #046c4e, #12181d); }
+    .art-sports { background: linear-gradient(135deg, #261805, #78350f, #14171d); }
+
+    .game-badge {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      background: rgba(0, 0, 0, 0.72);
+      border: 1px solid var(--gold);
+      color: var(--gold-light);
+      font-size: 9px;
+      font-weight: 800;
+      padding: 2px 6px;
+      border-radius: 4px;
+    }
+
+    .game-live-dot {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      background: rgba(0, 200, 83, 0.2);
+      border: 1px solid var(--emerald);
+      color: #69f0ae;
+      font-size: 9px;
+      font-weight: 800;
+      padding: 2px 6px;
+      border-radius: 4px;
+    }
+
+    .game-body {
+      padding: 10px;
+      background: var(--bg-elevated);
+    }
+
+    .game-name {
+      font-size: 14px;
+      font-weight: 800;
+      margin-bottom: 2px;
+      color: #fff;
+    }
+
+    .game-provider {
+      font-size: 11px;
+      color: var(--text-secondary);
+      margin-bottom: 8px;
+    }
+
+    .game-play-btn {
+      width: 100%;
+      padding: 7px;
+      border-radius: 7px;
+      border: none;
+      background: linear-gradient(135deg, var(--gold-light), var(--gold));
+      color: #000;
+      font-weight: 800;
+      font-size: 12px;
+      cursor: pointer;
+    }
+
+    /* সাধারণ কার্ড ও বাটন */
+    .page-box {
+      padding: 12px;
+    }
+
+    .card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+
+    .form-group {
+      margin-bottom: 11px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 12px;
+      color: var(--text-secondary);
+      margin-bottom: 5px;
+      font-weight: 600;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg-input);
+      color: #fff;
+      font-size: 14px;
+    }
+
+    .form-control:focus {
+      outline: none;
+      border-color: var(--gold);
+    }
+
+    .btn-gold {
+      width: 100%;
+      padding: 11px;
+      border-radius: 8px;
+      border: none;
+      background: linear-gradient(135deg, var(--gold-light), var(--gold));
+      color: #000;
+      font-weight: 800;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    .btn-outline {
+      width: 100%;
+      padding: 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+      color: #fff;
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+      margin-top: 8px;
+    }
+
+    .btn-green {
+      background: var(--emerald);
+      color: #000;
+      border: none;
+      padding: 7px 12px;
+      border-radius: 7px;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .btn-red {
+      background: var(--crimson);
+      color: #fff;
+      border: none;
+      padding: 7px 12px;
+      border-radius: 7px;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .quick-chips {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .chip-btn {
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      color: var(--gold-light);
+      padding: 6px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* লগইন স্ক্রিন */
+    .login-hero {
+      background: linear-gradient(135deg, #1b1707 0%, #382804 55%, #12151c 100%);
+      border-radius: 14px;
+      padding: 22px 18px;
+      margin-bottom: 14px;
+      border: 1px solid rgba(245, 180, 0, 0.4);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .big-3d-code {
+      font-size: 36px;
+      font-weight: 900;
+      background: linear-gradient(180deg, #ffffff 0%, var(--gold) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .auth-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 14px;
+    }
+
+    .auth-tab {
+      text-align: center;
+      padding: 10px;
+      font-weight: 800;
+      color: var(--text-secondary);
+      cursor: pointer;
+      border-bottom: 2px solid transparent;
+    }
+
+    .auth-tab.active {
+      color: var(--gold);
+      border-bottom-color: var(--gold);
+    }
+
+    /* গেম ইঞ্জিন UI */
+    .aviator-stage {
+      background: radial-gradient(circle at bottom left, #3a0d18 0%, #0b0d12 70%);
+      border: 1px solid rgba(245, 180, 0, 0.45);
+      border-radius: 12px;
+      padding: 20px 14px;
+      text-align: center;
+      margin-bottom: 12px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .plane-icon {
+      font-size: 34px;
+      display: inline-block;
+      transition: transform 0.2s ease;
+    }
+
+    .plane-flying {
+      animation: hoverPlane 0.6s infinite alternate ease-in-out;
+    }
+
+    @keyframes hoverPlane {
+      from { transform: translate(0, 0) rotate(-6deg); }
+      to { transform: translate(8px, -8px) rotate(-12deg); }
+    }
+
+    .multiplier-display {
+      font-size: 42px;
+      font-weight: 900;
+      color: var(--gold-light);
+      margin: 4px 0;
+      text-shadow: 0 0 18px rgba(245, 180, 0, 0.35);
+    }
+
+    .slot-machine-box {
+      background: linear-gradient(180deg, #1d1605, #0d1015);
+      border: 2px solid var(--gold);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+
+    .slot-reels {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .reel-box {
+      background: #07090c;
+      border: 1px solid #33290e;
+      border-radius: 8px;
+      padding: 18px 6px;
+      font-size: 32px;
+      text-align: center;
+    }
+
+    /* Mines 5x5 গ্রিড */
+    .mines-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+
+    .mine-tile {
+      aspect-ratio: 1 / 1;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-weight: 800;
+      color: var(--gold);
+    }
+
+    .mine-tile.safe {
+      background: rgba(0, 200, 83, 0.18);
+      border-color: var(--emerald);
+    }
+
+    .mine-tile.boom {
+      background: rgba(255, 59, 92, 0.25);
+      border-color: var(--crimson);
+    }
+
+    /* Color Prediction */
+    .color-btn-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .color-choice {
+      padding: 12px 6px;
+      border-radius: 8px;
+      border: 2px solid transparent;
+      font-weight: 800;
+      font-size: 13px;
+      color: #fff;
+      cursor: pointer;
+      text-align: center;
+    }
+
+    .color-choice.selected {
+      border-color: var(--gold-light);
+      box-shadow: 0 0 12px rgba(245, 180, 0, 0.45);
+    }
+
+    .num-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+
+    .num-pill {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      color: #fff;
+      padding: 8px 0;
+      border-radius: 6px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .num-pill.selected {
+      background: var(--gold);
+      color: #000;
+      border-color: var(--gold);
+    }
+
+    /* Sports Odds */
+    .odds-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .odd-pill {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      color: #fff;
+      padding: 10px 6px;
+      border-radius: 8px;
+      text-align: center;
+      cursor: pointer;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .odd-pill.selected {
+      background: var(--gold);
+      color: #000;
+      border-color: var(--gold);
+    }
+
+    /* ট্রানজেকশন ও অ্যাডমিন */
+    .tx-row {
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .status-pending { color: var(--gold); font-weight: 800; }
+    .status-approved { color: var(--emerald); font-weight: 800; }
+    .status-rejected { color: var(--crimson); font-weight: 800; }
+
+    .floating-bm {
+      position: fixed;
+      bottom: 74px;
+      right: max(14px, calc(50% - 226px));
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: #12161c;
+      border: 2px solid var(--gold);
+      color: var(--gold-light);
+      font-weight: 900;
+      font-size: 13px;
+      cursor: pointer;
+      z-index: 45;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.75);
+    }
+
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 480px;
+      background: #0e1116;
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      padding: 8px 0;
+      z-index: 50;
+    }
+
+    .nav-btn {
+      background: none;
+      border: none;
+      color: var(--text-secondary);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .nav-btn.active {
+      color: var(--gold-light);
+      font-weight: 800;
+    }
+
+    .nav-icon {
+      font-size: 18px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .footer-note {
+      text-align: center;
+      padding: 14px;
+      font-size: 11px;
+      color: var(--text-secondary);
+    }
+
+    .secret-trigger {
+      color: var(--text-secondary);
+      text-decoration: underline;
+      cursor: pointer;
+    }
+
+    .admin-tab-row {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      margin-bottom: 12px;
+    }
+
+    .admin-pill {
+      padding: 7px 11px;
+      border-radius: 7px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .admin-pill.active {
+      background: var(--gold);
+      color: #000;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- টপ হেডার -->
+    <header class="top-header" id="mainHeader">
+      <div class="brand-wrap" onclick="navigate('home')">
+        <div class="brand-logo-icon" id="headerLogoIcon">77</div>
+        <span class="brand-name" id="headerBrandName">Betmun77</span>
+        <span class="brand-badge" id="headerShortCode">bm77</span>
+      </div>
+      <div class="wallet-pill">
+        <span>৳ <span id="headerBalance">0.00</span></span>
+        <button class="plus-circle" onclick="navigate('deposit')" title="Deposit">+</button>
+      </div>
+    </header>
+
+    <!-- ১. লগইন ও সাইন আপ ভিউ -->
+    <section id="view-auth" class="page-box hidden">
+      <div class="login-hero">
+        <div>
+          <div style="font-size:13px; color:var(--text-secondary);">Hello</div>
+          <div style="font-size:20px; font-weight:800;">Welcome to <span style="color:var(--gold);" id="loginBrandTitle">Betmun77</span></div>
+        </div>
+        <div class="big-3d-code" id="loginHeroCode">bm77</div>
+      </div>
+
+      <div class="auth-tabs">
+        <div class="auth-tab active" id="tabLogin" onclick="switchAuthTab('login')">Log in</div>
+        <div class="auth-tab" id="tabSignup" onclick="switchAuthTab('signup')">Sign up</div>
+      </div>
+
+      <div id="loginFormBox" class="card">
+        <div class="form-group">
+          <label>Username</label>
+          <input type="text" id="loginUsername" class="form-control" placeholder="Enter username" />
+        </div>
+        <div class="form-group">
+          <label>Password</label>
+          <input type="password" id="loginPassword" class="form-control" placeholder="Enter password" />
+        </div>
+        <button class="btn-gold" onclick="handleLogin()">Log in</button>
+      </div>
+
+      <div id="signupFormBox" class="card hidden">
+        <div class="form-group">
+          <label>Full Name</label>
+          <input type="text" id="signupFullName" class="form-control" placeholder="Enter full name" />
+        </div>
+        <div class="form-group">
+          <label>Username</label>
+          <input type="text" id="signupUsername" class="form-control" placeholder="Choose username" />
+        </div>
+        <div class="form-group">
+          <label>Password</label>
+          <input type="password" id="signupPassword" class="form-control" placeholder="Create password" />
+        </div>
+        <button class="btn-gold" onclick="handleSignup()">Create Account</button>
+      </div>
+
+      <div id="authMsg" style="text-align:center; font-size:13px; color:var(--gold); margin-top:8px;"></div>
+
+      <div class="footer-note">
+        <span class="secret-trigger" onclick="openAdminGate()">Admin</span>
+      </div>
+    </section>
+
+    <!-- ২. হোম ভিউ -->
+    <section id="view-home" class="hidden">
+      <div class="hero-banner">
+        <div>
+          <div class="hero-tag" id="bannerTag">bm77 VIP CLUB</div>
+          <div class="hero-title" id="bannerTitle">BETMUN77 LIVE ARENA</div>
+          <div class="hero-sub" id="bannerSub">Instant bKash & Nagad • 24/7 Active</div>
+        </div>
+        <div class="hero-emblem">bm77</div>
+      </div>
+
+      <div class="ticker-bar">
+        <span>📢</span>
+        <div class="ticker-text" id="tickerDisplay">Welcome to Betmun77 (bm77). Fast deposit & instant gameplay.</div>
+      </div>
+
+      <div class="cat-tabs">
+        <button class="cat-tab active" onclick="setCategory('all', this)">Popular</button>
+        <button class="cat-tab" onclick="setCategory('crash', this)">Crash</button>
+        <button class="cat-tab" onclick="setCategory('slots', this)">Slots</button>
+        <button class="cat-tab" onclick="setCategory('casino', this)">Casino & Mines</button>
+        <button class="cat-tab" onclick="setCategory('sports', this)">Sports</button>
+      </div>
+
+      <div class="section-title">
+        <span>All Games</span>
+        <span style="font-size:12px; color:var(--gold);" id="gameCountLabel"></span>
+      </div>
+
+      <div class="games-grid" id="gamesGrid"></div>
+
+      <div class="footer-note">
+        <span class="secret-trigger" onclick="openAdminGate()">bm77</span>
+      </div>
+    </section>
+
+    <!-- ৩. গেম খেলার ভিউ (৬টি রিয়েল-স্টাইল গেম ইঞ্জিন) -->
+    <section id="view-play" class="page-box hidden">
+      <button class="btn-outline" style="margin-top:0; margin-bottom:10px;" onclick="navigate('home')">← Back to Lobby</button>
+
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+          <div>
+            <h3 id="playGameTitle" style="color:var(--gold-light);">Game</h3>
+            <div style="font-size:11px; color:var(--text-secondary);" id="playGameMeta"></div>
+          </div>
+          <div style="text-align:right;">
+            <div style="font-size:11px; color:var(--text-secondary);">Wallet</div>
+            <div style="font-size:16px; font-weight:800; color:var(--gold-light);">৳ <span id="playBalance">0.00</span></div>
+          </div>
+        </div>
+
+        <!-- ইঞ্জিন ১: Aviator Crash -->
+        <div id="engine-crash" class="hidden">
+          <div class="aviator-stage">
+            <div class="plane-icon" id="aviatorPlane">✈️</div>
+            <div class="multiplier-display" id="crashMultiplier">1.00x</div>
+            <div style="font-size:12px; color:var(--text-secondary);" id="crashStatusText">Place stake & fly</div>
+          </div>
+
+          <div class="quick-chips">
+            <button class="chip-btn" onclick="setStakeInput('crashBetAmount', 20)">৳20</button>
+            <button class="chip-btn" onclick="setStakeInput('crashBetAmount', 50)">৳50</button>
+            <button class="chip-btn" onclick="setStakeInput('crashBetAmount', 100)">৳100</button>
+            <button class="chip-btn" onclick="setStakeInput('crashBetAmount', 500)">৳500</button>
+          </div>
+
+          <div class="form-group">
+            <label>Amount (৳)</label>
+            <input type="number" id="crashBetAmount" class="form-control" value="50" min="1" />
+          </div>
+
+          <button class="btn-gold" id="crashStartBtn" onclick="startCrashRound()">Bet & Fly</button>
+          <button class="btn-green hidden" id="crashCashoutBtn" style="width:100%; padding:13px; font-size:15px; margin-top:8px;" onclick="cashoutCrashRound()">Cash Out</button>
+        </div>
+
+        <!-- ইঞ্জিন ২: Super Ace 777 Slots -->
+        <div id="engine-slot" class="hidden">
+          <div class="slot-machine-box">
+            <div class="slot-reels">
+              <div class="reel-box" id="reel1">👑</div>
+              <div class="reel-box" id="reel2">7️⃣</div>
+              <div class="reel-box" id="reel3">💎</div>
+            </div>
+          </div>
+          <div style="font-size:12px; color:var(--gold-light); text-align:center; margin-bottom:10px;" id="slotInfoText"></div>
+
+          <div class="quick-chips">
+            <button class="chip-btn" onclick="setStakeInput('slotBetAmount', 20)">৳20</button>
+            <button class="chip-btn" onclick="setStakeInput('slotBetAmount', 50)">৳50</button>
+            <button class="chip-btn" onclick="setStakeInput('slotBetAmount', 100)">৳100</button>
+            <button class="chip-btn" onclick="setStakeInput('slotBetAmount', 500)">৳500</button>
+          </div>
+
+          <div class="form-group">
+            <label>Spin Amount (৳)</label>
+            <input type="number" id="slotBetAmount" class="form-control" value="20" min="1" />
+          </div>
+
+          <button class="btn-gold" id="slotSpinBtn" onclick="spinSlotGame()">SPIN</button>
+        </div>
+
+        <!-- ইঞ্জিন ৩: Mines 5x5 -->
+        <div id="engine-mines" class="hidden">
+          <div style="display:flex; justify-content:space-between; font-size:12px; margin-bottom:8px;">
+            <span>Multiplier: <strong style="color:var(--gold-light);" id="minesMultText">1.00x</strong></span>
+            <span>Payout: <strong style="color:var(--emerald);" id="minesWinText">৳0.00</strong></span>
+          </div>
+
+          <div class="mines-grid" id="minesGridBox"></div>
+
+          <div class="form-group" id="minesStakeWrap">
+            <label>Amount (৳)</label>
+            <input type="number" id="minesBetAmount" class="form-control" value="50" min="1" />
+          </div>
+
+          <button class="btn-gold" id="minesStartBtn" onclick="startMinesGame()">Start Mines</button>
+          <button class="btn-green hidden" id="minesCashoutBtn" style="width:100%; padding:12px; font-size:14px;" onclick="cashoutMinesGame()">Cash Out</button>
+        </div>
+
+        <!-- ইঞ্জিন ৪: Dice Over/Under -->
+        <div id="engine-dice" class="hidden">
+          <div class="aviator-stage" style="padding:16px;">
+            <div style="font-size:12px; color:var(--text-secondary);">Roll Over <strong style="color:var(--gold-light);" id="diceTargetLabel">50</strong> to Win</div>
+            <div class="multiplier-display" id="diceResultNum">00</div>
+            <div style="font-size:12px; color:var(--emerald);" id="dicePayoutLabel">Multiplier: 1.90x</div>
+          </div>
+
+          <div class="form-group">
+            <label>Target Slider: <span id="diceSliderVal">50</span></label>
+            <input type="range" id="diceRange" min="10" max="90" value="50" style="width:100%;" oninput="updateDiceCalc()" />
+          </div>
+
+          <div class="form-group">
+            <label>Amount (৳)</label>
+            <input type="number" id="diceBetAmount" class="form-control" value="50" min="1" />
+          </div>
+
+          <button class="btn-gold" onclick="playDiceGame()">Roll Dice</button>
+        </div>
+
+        <!-- ইঞ্জিন ৫: Color & Number Prediction -->
+        <div id="engine-color" class="hidden">
+          <div class="color-btn-row">
+            <div class="color-choice selected" style="background:#00a859;" onclick="selectColorChoice('Green', this)">Green (2x)</div>
+            <div class="color-choice" style="background:#8e24aa;" onclick="selectColorChoice('Violet', this)">Violet (4.5x)</div>
+            <div class="color-choice" style="background:#e53935;" onclick="selectColorChoice('Red', this)">Red (2x)</div>
+          </div>
+
+          <div class="num-grid" id="colorNumGrid"></div>
+
+          <div class="form-group">
+            <label>Amount (৳)</label>
+            <input type="number" id="colorBetAmount" class="form-control" value="50" min="1" />
+          </div>
+
+          <button class="btn-gold" onclick="playColorRound()">Place Entry</button>
+        </div>
+
+        <!-- ইঞ্জিন ৬: Live Cricket & Football Match -->
+        <div id="engine-sports" class="hidden">
+          <div style="background:var(--bg-elevated); padding:12px; border-radius:10px; border:1px solid var(--border); margin-bottom:12px;">
+            <div style="display:flex; justify-content:space-between; font-size:11px; color:var(--emerald); margin-bottom:6px;">
+              <span>● LIVE T20 MATCH</span>
+              <span>16.2 Overs</span>
+            </div>
+            <div style="display:flex; justify-content:space-between; font-size:15px; font-weight:800;">
+              <span>Bangladesh vs Sri Lanka</span>
+              <span style="color:var(--gold-light);">148/4</span>
+            </div>
+            <div class="odds-row">
+              <div class="odd-pill selected" onclick="selectSportOdd('Bangladesh', 1.85, this)">1 (BAN)<br/><strong>1.85</strong></div>
+              <div class="odd-pill" onclick="selectSportOdd('Tie', 14.0, this)">X (Tie)<br/><strong>14.0</strong></div>
+              <div class="odd-pill" onclick="selectSportOdd('Sri Lanka', 2.05, this)">2 (SL)<br/><strong>2.05</strong></div>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Amount (৳)</label>
+            <input type="number" id="sportBetAmount" class="form-control" value="100" min="1" />
+          </div>
+
+          <button class="btn-gold" onclick="playSportMatch()">Confirm Match Entry</button>
+        </div>
+
+        <div id="playResultMsg" style="margin-top:12px; text-align:center; font-size:13px; font-weight:800;"></div>
+      </div>
+    </section>
+
+    <!-- ৪. ডিপোজিট ভিউ -->
+    <section id="view-deposit" class="page-box hidden">
+      <div class="card">
+        <h3 style="margin-bottom:12px; color:var(--gold-light);">Deposit</h3>
+        <div style="background:var(--bg-input); padding:12px; border-radius:8px; margin-bottom:12px; font-size:13px; line-height:1.7; border:1px solid var(--border);">
+          <div>bKash Number: <strong style="color:var(--gold-light);" id="showBkashNum">01700000000</strong></div>
+          <div>Nagad Number: <strong style="color:var(--gold-light);" id="showNagadNum">01800000000</strong></div>
+          <div>Minimum Deposit: <strong id="showMinDeposit">100</strong> ৳</div>
+        </div>
+
+        <div class="form-group">
+          <label>Method</label>
+          <select id="depMethod" class="form-control">
+            <option value="bKash">bKash</option>
+            <option value="Nagad">Nagad</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Amount (৳)</label>
+          <input type="number" id="depAmount" class="form-control" placeholder="Enter amount" />
+        </div>
+
+        <div class="form-group">
+          <label>Transaction ID (TrxID)</label>
+          <input type="text" id="depTrxId" class="form-control" placeholder="Enter TrxID" />
+        </div>
+
+        <button class="btn-gold" onclick="submitDepositRequest()">Submit Deposit</button>
+        <div id="depMsg" style="margin-top:10px; font-size:13px; text-align:center;"></div>
+      </div>
+    </section>
+
+    <!-- ৫. প্রোফাইল ও উইথড্র ভিউ -->
+    <section id="view-profile" class="page-box hidden">
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <div>
+            <div style="font-size:16px; font-weight:800;" id="profFullName">User</div>
+            <div style="font-size:12px; color:var(--text-secondary);">@<span id="profUsername">user</span></div>
+          </div>
+          <button class="btn-red" onclick="handleLogout()">Log out</button>
+        </div>
+
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:12px 0;">
+          <button class="btn-outline" style="margin-top:0;" onclick="toggleWithdrawBox()">Withdraw</button>
+          <button class="btn-gold" onclick="navigate('deposit')">Deposit</button>
+        </div>
+
+        <div style="background:var(--bg-input); padding:12px; border-radius:8px; border:1px solid var(--border);">
+          <div style="font-size:12px; color:var(--text-secondary);">Main Wallet</div>
+          <div style="font-size:22px; font-weight:900; color:var(--gold-light);">৳ <span id="profBalance">0.00</span></div>
+        </div>
+
+        <div id="withdrawBox" class="hidden" style="margin-top:12px; padding-top:12px; border-top:1px solid var(--border);">
+          <div class="form-group">
+            <label>Method</label>
+            <select id="wdMethod" class="form-control">
+              <option value="bKash">bKash</option>
+              <option value="Nagad">Nagad</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Account Number</label>
+            <input type="text" id="wdNumber" class="form-control" placeholder="01XXXXXXXXX" />
+          </div>
+          <div class="form-group">
+            <label>Amount (৳)</label>
+            <input type="number" id="wdAmount" class="form-control" placeholder="Enter amount" />
+          </div>
+          <button class="btn-gold" onclick="submitWithdrawRequest()">Confirm Withdraw</button>
+          <div id="wdMsg" style="margin-top:8px; font-size:12px; text-align:center;"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h4 style="margin-bottom:8px;">Records</h4>
+        <div id="userTxList"></div>
+      </div>
+    </section>
+
+    <!-- ৬. অ্যাডমিন পাসওয়ার্ড গেট -->
+    <section id="view-admin-gate" class="page-box hidden">
+      <div class="card">
+        <h3 style="margin-bottom:10px; color:var(--gold-light);">Admin Access</h3>
+        <div class="form-group">
+          <label>Admin Password</label>
+          <input type="password" id="adminPassInput" class="form-control" placeholder="Enter admin password" />
+        </div>
+        <button class="btn-gold" onclick="verifyAdminPassword()">Enter Panel</button>
+        <button class="btn-outline" onclick="navigate(getUserObj() ? 'home' : 'auth')">Cancel</button>
+        <div id="adminGateMsg" style="margin-top:8px; font-size:12px; color:var(--crimson); text-align:center;"></div>
+      </div>
+    </section>
+
+    <!-- ৭. অ্যাডমিন প্যানেল -->
+    <section id="view-admin-panel" class="page-box hidden">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+        <h3 style="color:var(--gold-light);">Admin Control (bm77)</h3>
+        <button class="btn-red" onclick="exitAdminPanel()">Exit</button>
+      </div>
+
+      <div class="admin-tab-row">
+        <button class="admin-pill active" onclick="switchAdminTab('requests', this)">Requests</button>
+        <button class="admin-pill" onclick="switchAdminTab('payouts', this)">Game Payouts</button>
+        <button class="admin-pill" onclick="switchAdminTab('payments', this)">Numbers</button>
+        <button class="admin-pill" onclick="switchAdminTab('content', this)">Banner & Games</button>
+        <button class="admin-pill" onclick="switchAdminTab('users', this)">Users</button>
+      </div>
+
+      <!-- রিকোয়েস্ট -->
+      <div id="admin-tab-requests" class="card">
+        <h4 style="margin-bottom:8px;">Deposit & Withdraw Requests</h4>
+        <div id="adminRequestsList"></div>
+      </div>
+
+      <!-- কে কত টাকা পাবে / গেম রেট কন্ট্রোল -->
+      <div id="admin-tab-payouts" class="card hidden">
+        <h4 style="margin-bottom:10px; color:var(--gold-light);">Game Win Rate & Payout Control</h4>
+        <div class="form-group">
+          <label>Aviator Crash Max Reach (কত গুণ পর্যন্ত উঠবে, যেমন 2.50)</label>
+          <input type="number" step="0.05" id="admCrashMax" class="form-control" />
+        </div>
+        <div class="form-group">
+          <label>Slots Win Rate (% — 0 থেকে 100)</label>
+          <input type="number" id="admSlotWinRate" class="form-control" min="0" max="100" />
+        </div>
+        <div class="form-group">
+          <label>Slots Win Multiplier (জিতলে কত গুণ পাবে, যেমন 2.5)</label>
+          <input type="number" step="0.1" id="admSlotMultiplier" class="form-control" />
+        </div>
+        <div class="form-group">
+          <label>Mines Bomb Count (৫×৫ বোর্ডে কয়টি বোমা থাকবে: 1–20)</label>
+          <input type="number" id="admMinesBombs" class="form-control" min="1" max="20" />
+        </div>
+        <div class="form-group">
+          <label>Color & Sports Win Rate (% — 0 থেকে 100)</label>
+          <input type="number" id="admGeneralWinRate" class="form-control" min="0" max="100" />
+        </div>
+        <button class="btn-gold" onclick="savePayoutSettings()">Save Payout Rules</button>
+        <div id="payoutSaveMsg" style="margin-top:8px; font-size:12px; color:var(--emerald); text-align:center;"></div>
+      </div>
+
+      <!-- বিকাশ ও নগদ নম্বর -->
+      <div id="admin-tab-payments" class="card hidden">
+        <h4 style="margin-bottom:10px; color:var(--gold-light);">bKash & Nagad Numbers</h4>
+        <div class="form-group">
+          <label>bKash Number</label>
+          <input type="text" id="admBkash" class="form-control" />
+        </div>
+        <div class="form-group">
+          <label>Nagad Number</label>
+          <input type="text" id="admNagad" class="form-control" />
+        </div>
+        <div class="form-group">
+          <label>Minimum Deposit (৳)</label>
+          <input type="number" id="admMinDeposit" class="form-control" />
+        </div>
+        <button class="btn-gold" onclick="savePaymentSettings()">Save Numbers</button>
+        <div id="paySaveMsg" style="margin-top:8px; font-size:12px; color:var(--emerald); text-align:center;"></div>
+      </div>
+
+      <!-- ব্যানার, নোটিশ, পাসওয়ার্ড ও গেম -->
+      <div id="admin-tab-content" class="card hidden">
+        <h4 style="margin-bottom:10px; color:var(--gold-light);">Banner, Notice & Password</h4>
+        <div class="form-group">
+          <label>Banner Title</label>
+          <input type="text" id="admBannerTitle" class="form-control" />
+        </div>
+        <div class="form-group">
+          <label>Banner Subtitle</label>
+          <input type="text" id="admBannerSub" class="form-control" />
+        </div>
+        <div class="form-group">
+          <label>Scrolling Notice</label>
+          <input type="text" id="admTicker" class="form-control" />
+        </div>
+        <div class="form-group">
+          <label>New Admin Password</label>
+          <input type="text" id="admNewPass" class="form-control" />
+        </div>
+        <button class="btn-gold" onclick="saveContentSettings()">Save Settings</button>
+        <div id="contentSaveMsg" style="margin-top:8px; font-size:12px; color:var(--emerald); text-align:center; margin-bottom:14px;"></div>
+
+        <hr style="border-color:var(--border); margin:14px 0;" />
+        <h4 style="margin-bottom:10px; color:var(--gold-light);">Add New Game</h4>
+        <div class="form-group">
+          <label>Game Name</label>
+          <input type="text" id="newGameName" class="form-control" placeholder="e.g. Fortune Tiger" />
+        </div>
+        <div class="form-group">
+          <label>Game Engine</label>
+          <select id="newGameEngine" class="form-control">
+            <option value="crash">Aviator Crash</option>
+            <option value="slot">777 Slots</option>
+            <option value="mines">Mines 5x5</option>
+            <option value="dice">Dice Over/Under</option>
+            <option value="color">Color Prediction</option>
+            <option value="sports">Sports Match</option>
+          </select>
+        </div>
+        <button class="btn-gold" onclick="addNewGame()">Add Game</button>
+        <div id="adminGamesList" style="margin-top:12px;"></div>
+      </div>
+
+      <!-- ইউজার ব্যালেন্স -->
+      <div id="admin-tab-users" class="card hidden">
+        <h4 style="margin-bottom:10px; color:var(--gold-light);">Users & Wallet Control</h4>
+        <div id="adminUsersList"></div>
+      </div>
+    </section>
+
+    <!-- ফ্লোটিং bm77 বাটন -->
+    <button class="floating-bm" onclick="navigate('home')">bm77</button>
+
+    <!-- বটম নেভিগেশন -->
+    <nav class="bottom-nav" id="bottomNav">
+      <button class="nav-btn active" id="nav-home" onclick="navigate('home', 'all')">
+        <span class="nav-icon">🏠</span>
+        <span>Home</span>
+      </button>
+      <button class="nav-btn" id="nav-slots" onclick="navigate('home', 'slots')">
+        <span class="nav-icon">🎰</span>
+        <span>Slots</span>
+      </button>
+      <button class="nav-btn" id="nav-crash" onclick="navigate('home', 'crash')">
+        <span class="nav-icon">✈️</span>
+        <span>Crash</span>
+      </button>
+      <button class="nav-btn" id="nav-deposit" onclick="navigate('deposit')">
+        <span class="nav-icon">💳</span>
+        <span>Deposit</span>
+      </button>
+      <button class="nav-btn" id="nav-profile" onclick="navigate('profile')">
+        <span class="nav-icon">👤</span>
+        <span>Profile</span>
+      </button>
+    </nav>
+  </div>
+
+  <script>
+    const STORAGE_KEY = "betmun77_bm77_v3";
+
+    const defaultState = {
+      brandName: "Betmun77",
+      shortCode: "bm77",
+      adminPassword: "admin77",
+      payments: {
+        bkash: "01700000000",
+        nagad: "01800000000",
+        minDeposit: 100
+      },
+      payouts: {
+        crashMaxReach: 2.5,
+        slotWinRate: 45,
+        slotWinMultiplier: 2.5,
+        minesBombs: 4,
+        generalWinRate: 50
+      },
+      content: {
+        tag: "bm77 VIP CLUB",
+        title: "BETMUN77 LIVE ARENA",
+        subtitle: "Instant bKash & Nagad • 24/7 Active",
+        ticker: "Welcome to Betmun77 (bm77). Fast bKash & Nagad deposit available."
+      },
+      games: [
+        { id: 1, name: "Aviator", provider: "SPRIBE • bm77", cat: "crash", engine: "crash", art: "art-aviator", icon: "✈️" },
+        { id: 2, name: "Super Ace", provider: "JILI • bm77", cat: "slots", engine: "slot", art: "art-slots", icon: "👑" },
+        { id: 3, name: "Mines Gold", provider: "bm77 Originals", cat: "casino", engine: "mines", art: "art-mines", icon: "💣" },
+        { id: 4, name: "Win Go Color", provider: "bm77 Fast", cat: "casino", engine: "color", art: "art-color", icon: "🎯" },
+        { id: 5, name: "Lucky Dice", provider: "bm77 Originals", cat: "casino", engine: "dice", art: "art-dice", icon: "🎲" },
+        { id: 6, name: "Cricket Live", provider: "bm77 Sports", cat: "sports", engine: "sports", art: "art-sports", icon: "🏏" }
+      ],
+      users: [
+        { fullName: "Player One", username: "player1", password: "123", balance: 1000 }
+      ],
+      transactions: [],
+      currentUser: null
+    };
+
+    function loadState() {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(defaultState));
+        return JSON.parse(JSON.stringify(defaultState));
+      }
+      return JSON.parse(raw);
+    }
+
+    function saveState(st) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(st));
+    }
+
+    let state = loadState();
+    let currentCategory = "all";
+    let activeGame = null;
+
+    // Crash state
+    let crashInterval = null;
+    let crashMult = 1.0;
+    let crashStake = 0;
+    let crashRunning = false;
+
+    // Mines state
+    let minesActive = false;
+    let minesStake = 0;
+    let minesCurrentMult = 1.0;
+    let minesBombsSet = new Set();
+    let minesOpenedSet = new Set();
+
+    // Color & Sport state
+    let selectedColor = "Green";
+    let selectedNumber = null;
+    let selectedSportTeam = "Bangladesh";
+    let selectedSportOdd = 1.85;
+
+    function getUserObj() {
+      if (!state.currentUser) return null;
+      return state.users.find(u => u.username === state.currentUser) || null;
+    }
+
+    function setStakeInput(inputId, val) {
+      document.getElementById(inputId).value = val;
+    }
+
+    function refreshShellUI() {
+      const user = getUserObj();
+      document.getElementById("headerBrandName").textContent = state.brandName;
+      document.getElementById("headerShortCode").textContent = state.shortCode;
+      document.getElementById("loginBrandTitle").textContent = state.brandName;
+      document.getElementById("loginHeroCode").textContent = state.shortCode;
+      document.getElementById("headerBalance").textContent = user ? user.balance.toFixed(2) : "0.00";
+
+      document.getElementById("bannerTag").textContent = state.content.tag;
+      document.getElementById("bannerTitle").textContent = state.content.title;
+      document.getElementById("bannerSub").textContent = state.content.subtitle;
+      document.getElementById("tickerDisplay").textContent = state.content.ticker;
+
+      document.getElementById("showBkashNum").textContent = state.payments.bkash;
+      document.getElementById("showNagadNum").textContent = state.payments.nagad;
+      document.getElementById("showMinDeposit").textContent = state.payments.minDeposit;
+    }
+
+    function navigate(viewName, filterCat = null) {
+      if (filterCat) currentCategory = filterCat;
+
+      const protectedViews = ["home", "play", "deposit", "profile"];
+      if (protectedViews.includes(viewName) && !getUserObj()) {
+        viewName = "auth";
+      }
+
+      ["auth", "home", "play", "deposit", "profile", "admin-gate", "admin-panel"].forEach(v => {
+        document.getElementById("view-" + v).classList.add("hidden");
+      });
+
+      document.getElementById("view-" + viewName).classList.remove("hidden");
+
+      const hideChrome = ["auth", "admin-gate", "admin-panel"].includes(viewName);
+      document.getElementById("mainHeader").classList.toggle("hidden", hideChrome);
+      document.getElementById("bottomNav").classList.toggle("hidden", hideChrome);
+      document.querySelector(".floating-bm").classList.toggle("hidden", hideChrome);
+
+      document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
+      if (viewName === "home") {
+        if (currentCategory === "slots") document.getElementById("nav-slots").classList.add("active");
+        else if (currentCategory === "crash") document.getElementById("nav-crash").classList.add("active");
+        else document.getElementById("nav-home").classList.add("active");
+        renderGamesGrid();
+      } else if (viewName === "deposit") {
+        document.getElementById("nav-deposit").classList.add("active");
+      } else if (viewName === "profile") {
+        document.getElementById("nav-profile").classList.add("active");
+        renderProfileView();
+      } else if (viewName === "play" && activeGame) {
+        setupPlayScreen(activeGame);
+      }
+
+      refreshShellUI();
+    }
+
+    function switchAuthTab(mode) {
+      document.getElementById("tabLogin").classList.toggle("active", mode === "login");
+      document.getElementById("tabSignup").classList.toggle("active", mode === "signup");
+      document.getElementById("loginFormBox").classList.toggle("hidden", mode !== "login");
+      document.getElementById("signupFormBox").classList.toggle("hidden", mode !== "signup");
+      document.getElementById("authMsg").textContent = "";
+    }
+
+    function handleLogin() {
+      const uName = document.getElementById("loginUsername").value.trim();
+      const pass = document.getElementById("loginPassword").value;
+      const found = state.users.find(u => u.username === uName && u.password === pass);
+      if (!found) {
+        document.getElementById("authMsg").textContent = "Invalid username or password.";
+        return;
+      }
+      state.currentUser = found.username;
+      saveState(state);
+      navigate("home");
+    }
+
+    function handleSignup() {
+      const fullName = document.getElementById("signupFullName").value.trim();
+      const username = document.getElementById("signupUsername").value.trim();
+      const password = document.getElementById("signupPassword").value;
+      if (!fullName || !username || !password) {
+        document.getElementById("authMsg").textContent = "Please fill all fields.";
+        return;
+      }
+      if (state.users.some(u => u.username === username)) {
+        document.getElementById("authMsg").textContent = "Username already exists.";
+        return;
+      }
+      state.users.push({ fullName, username, password, balance: 0 });
+      state.currentUser = username;
+      saveState(state);
+      navigate("home");
+    }
+
+    function handleLogout() {
+      state.currentUser = null;
+      saveState(state);
+      navigate("auth");
+    }
+
+    function setCategory(cat, el) {
+      currentCategory = cat;
+      document.querySelectorAll(".cat-tab").forEach(t => t.classList.remove("active"));
+      if (el) el.classList.add("active");
+      renderGamesGrid();
+    }
+
+    function renderGamesGrid() {
+      const grid = document.getElementById("gamesGrid");
+      const list = state.games.filter(g => currentCategory === "all" || g.cat === currentCategory);
+      document.getElementById("gameCountLabel").textContent = list.length + " Games";
+
+      grid.innerHTML = list.map(g => `
+        <div class="game-card" onclick="openGame(${g.id})">
+          <div class="game-art ${g.art || 'art-slots'}">
+            <span class="game-live-dot">LIVE</span>
+            <span class="game-badge">${state.shortCode}</span>
+            <div style="font-size:38px; filter:drop-shadow(0 4px 8px rgba(0,0,0,0.6));">${g.icon}</div>
+          </div>
+          <div class="game-body">
+            <div class="game-name">${g.name}</div>
+            <div class="game-provider">${g.provider}</div>
+            <button class="game-play-btn">PLAY NOW</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function openGame(gameId) {
+      const game = state.games.find(g => g.id === gameId);
+      if (!game) return;
+      activeGame = game;
+      navigate("play");
+    }
+
+    function setupPlayScreen(game) {
+      const user = getUserObj();
+      document.getElementById("playGameTitle").textContent = game.name;
+      document.getElementById("playGameMeta").textContent = game.provider;
+      document.getElementById("playBalance").textContent = user.balance.toFixed(2);
+      document.getElementById("playResultMsg").textContent = "";
+
+      ["crash", "slot", "mines", "dice", "color", "sports"].forEach(eng => {
+        document.getElementById("engine-" + eng).classList.add("hidden");
+      });
+
+      document.getElementById("engine-" + game.engine).classList.remove("hidden");
+
+      if (game.engine === "crash") {
+        clearInterval(crashInterval);
+        crashRunning = false;
+        crashMult = 1.0;
+        document.getElementById("crashMultiplier").textContent = "1.00x";
+        document.getElementById("crashStatusText").textContent = "Ready to Fly";
+        document.getElementById("aviatorPlane").classList.remove("plane-flying");
+        document.getElementById("crashStartBtn").classList.remove("hidden");
+        document.getElementById("crashCashoutBtn").classList.add("hidden");
+      } else if (game.engine === "slot") {
+        document.getElementById("slotInfoText").textContent =
+          "Win Payout: " + Number(state.payouts.slotWinMultiplier).toFixed(1) + "x";
+      } else if (game.engine === "mines") {
+        initMinesBoardUI(false);
+      } else if (game.engine === "dice") {
+        updateDiceCalc();
+      } else if (game.engine === "color") {
+        renderColorNumbers();
+      }
+    }
+
+    /* ইঞ্জিন ১: Aviator Crash */
+    function startCrashRound() {
+      const user = getUserObj();
+      const amt = parseFloat(document.getElementById("crashBetAmount").value);
+      const msgEl = document.getElementById("playResultMsg");
+
+      if (!amt || amt <= 0 || amt > user.balance) {
+        msgEl.style.color = "var(--crimson)";
+        msgEl.textContent = "Insufficient balance!";
+        return;
+      }
+
+      user.balance = Number((user.balance - amt).toFixed(2));
+      saveState(state);
+      refreshShellUI();
+      document.getElementById("playBalance").textContent = user.balance.toFixed(2);
+
+      crashStake = amt;
+      crashMult = 1.0;
+      crashRunning = true;
+      msgEl.textContent = "";
+
+      const maxCap = Math.max(1.15, Number(state.payouts.crashMaxReach) || 2.5);
+      const crashPoint = Number((1.10 + Math.random() * (maxCap - 1.10)).toFixed(2));
+
+      document.getElementById("aviatorPlane").classList.add("plane-flying");
+      document.getElementById("crashStartBtn").classList.add("hidden");
+      document.getElementById("crashCashoutBtn").classList.remove("hidden");
+      document.getElementById("crashStatusText").textContent = "Flying...";
+
+      crashInterval = setInterval(() => {
+        crashMult = Number((crashMult + 0.04).toFixed(2));
+        document.getElementById("crashMultiplier").textContent = crashMult.toFixed(2) + "x";
+        document.getElementById("crashCashoutBtn").textContent =
+          "Cash Out ৳" + (crashStake * crashMult).toFixed(2);
+
+        if (crashMult >= crashPoint) {
+          clearInterval(crashInterval);
+          crashRunning = false;
+          document.getElementById("aviatorPlane").classList.remove("plane-flying");
+          document.getElementById("crashCashoutBtn").classList.add("hidden");
+          document.getElementById("crashStartBtn").classList.remove("hidden");
+          document.getElementById("crashStatusText").textContent = "Flew Away @ " + crashPoint.toFixed(2) + "x";
+          msgEl.style.color = "var(--crimson)";
+          msgEl.textContent = "Flew Away! Lost ৳" + crashStake.toFixed(2);
+          recordGameTx(user.username, "Aviator", -crashStake, "Completed");
+        }
+      }, 110);
+    }
+
+    function cashoutCrashRound() {
+      if (!crashRunning) return;
+      clearInterval(crashInterval);
+      crashRunning = false;
+
+      const user = getUserObj();
+      const winAmount = Number((crashStake * crashMult).toFixed(2));
+      user.balance = Number((user.balance + winAmount).toFixed(2));
+      saveState(state);
+      refreshShellUI();
+      document.getElementById("playBalance").textContent = user.balance.toFixed(2);
+
+      document.getElementById("aviatorPlane").classList.remove("plane-flying");
+      document.getElementById("crashCashoutBtn").classList.add("hidden");
+      document.getElementById("crashStartBtn").classList.remove("hidden");
+      document.getElementById("crashStatusText").textContent = "Cashed Out @ " + crashMult.toFixed(2) + "x";
+
+      const msgEl = document.getElementById("playResultMsg");
+      msgEl.style.color = "var(--emerald)";
+      msgEl.textContent = "Won ৳" + winAmount.toFixed(2) + " (" + crashMult.toFixed(2) + "x)";
+      recordGameTx(user.username, "Aviator Win", winAmount, "Approved");
+    }
+
+    /* ইঞ্জিন ২: Super Ace Slots */
+    function spinSlotGame() {
+      const user = getUserObj();
+      const amt = parseFloat(document.getElementById("slotBetAmount").value);
+      const msgEl = document.getElementById("playResultMsg");
+
+      if (!amt || amt <= 0 || amt > user.balance) {
+        msgEl.style.color = "var(--crimson)";
+        msgEl.textContent = "Insufficient balance!";
+        return;
+      }
+
+      user.balance = Number((user.balance - amt).toFixed(2));
+      const symbols = ["👑", "7️⃣", "💎", "🃏", "🔔"];
+      const btn = document.getElementById("slotSpinBtn");
+      btn.disabled = true;
+      msgEl.textContent = "Spinning...";
+
+      let ticks = 0;
+      const anim = setInterval(() => {
+        document.getElementById("reel1").textContent = symbols[Math.floor(Math.random() * symbols.length)];
+        document.getElementById("reel2").textContent = symbols[Math.floor(Math.random() * symbols.length)];
+        document.getElementById("reel3").textContent = symbols[Math.floor(Math.random() * symbols.length)];
+        ticks++;
+        if (ticks >= 8) {
+          clearInterval(anim);
+          btn.disabled = false;
+
+          const winRate = Math.min(100, Math.max(0, Number(state.payouts.slotWinRate) || 0));
+          const winMult = Math.max(1.1, Number(state.payouts.slotWinMultiplier) || 2.5);
+          const isWin = Math.random() * 100 < winRate;
+
+          if (isWin) {
+            const sym = symbols[Math.floor(Math.random() * symbols.length)];
+            document.getElementById("reel1").textContent = sym;
+            document.getElementById("reel2").textContent = sym;
+            document.getElementById("reel3").textContent = sym;
+
+            const prize = Number((amt * winMult).toFixed(2));
+            user.balance = Number((user.balance + prize).toFixed(2));
+            msgEl.style.color = "var(--emerald)";
+            msgEl.textContent = "BIG WIN! +৳" + prize.toFixed(2);
+            recordGameTx(user.username, "Slots Win", prize, "Approved");
+          } else {
+            document.getElementById("reel1").textContent = "🃏";
+            document.getElementById("reel2").textContent = "🔔";
+            document.getElementById("reel3").textContent = "💎";
+            msgEl.style.color = "var(--crimson)";
+            msgEl.textContent = "No Match • Lost ৳" + amt.toFixed(2);
+            recordGameTx(user.username, "Slots", -amt, "Completed");
+          }
+
+          saveState(state);
+          refreshShellUI();
+          document.getElementById("playBalance").textContent = user.balance.toFixed(2);
+        }
+      }, 70);
+    }
+
+    /* ইঞ্জিন ৩: Mines 5x5 */
+    function initMinesBoardUI(playable) {
+      const box = document.getElementById("minesGridBox");
+      let html = "";
+      for (let i = 0; i < 25; i++) {
+        html += `<div class="mine-tile" id="mine-tile-${i}" onclick="clickMineTile(${i})">${playable ? "?" : "•"}</div>`;
+      }
+      box.innerHTML = html;
+      document.getElementById("minesMultText").textContent = "1.00x";
+      document.getElementById("minesWinText").textContent = "৳0.00";
+    }
+
+    function startMinesGame() {
+      const user = getUserObj();
+      const amt = parseFloat(document.getElementById("minesBetAmount").value);
+      const msgEl = document.getElementById("playResultMsg");
+
+      if (!amt || amt <= 0 || amt > user.balance) {
+        msgEl.style.color = "var(--crimson)";
+        msgEl.textContent = "Insufficient balance!";
+        return;
+      }
+
+      user.balance = Number((user.balance - amt).toFixed(2));
+      saveState(state);
+      refreshShellUI();
+      document.getElementById("playBalance").textContent = user.balance.toFixed(2);
+
+      minesStake = amt;
+      minesActive = true;
+      minesCurrentMult = 1.0;
+      minesOpenedSet.clear();
+      minesBombsSet.clear();
+
+      const bombCount = Math.min(20, Math.max(1, Number(state.payouts.minesBombs) || 4));
+      while (minesBombsSet.size < bombCount) {
+        minesBombsSet.add(Math.floor(Math.random() * 25));
+      }
+
+      initMinesBoardUI(true);
+      msgEl.textContent = "";
+      document.getElementById("minesStakeWrap").classList.add("hidden");
+      document.getElementById("minesStartBtn").classList.add("hidden");
+      document.getElementById("minesCashoutBtn").classList.remove("hidden");
+      document.getElementById("minesCashoutBtn").textContent = "Cash Out ৳" + minesStake.toFixed(2);
+    }
+
+    function clickMineTile(idx) {
+      if (!minesActive || minesOpenedSet.has(idx)) return;
+      minesOpenedSet.add(idx);
+
+      const tile = document.getElementById("mine-tile-" + idx);
+      const msgEl = document.getElementById("playResultMsg");
+      const user = getUserObj();
+
+      if (minesBombsSet.has(idx)) {
+        minesActive = false;
+        tile.classList.add("boom");
+        tile.textContent = "💣";
+        minesBombsSet.forEach(b => {
+          const bt = document.getElementById("mine-tile-" + b);
+          bt.classList.add("boom");
+          bt.textContent = "💣";
+        });
+        document.getElementById("minesStakeWrap").classList.remove("hidden");
+        document.getElementById("minesStartBtn").classList.remove("hidden");
+        document.getElementById("minesCashoutBtn").classList.add("hidden");
+        msgEl.style.color = "var(--crimson)";
+        msgEl.textContent = "BOOM! Lost ৳" + minesStake.toFixed(2);
+        recordGameTx(user.username, "Mines", -minesStake, "Completed");
+      } else {
+        tile.classList.add("safe");
+        tile.textContent = "💎";
+        const bombFactor = 1 + (Number(state.payouts.minesBombs) || 4) * 0.06;
+        minesCurrentMult = Number((minesCurrentMult * bombFactor).toFixed(2));
+        const curWin = Number((minesStake * minesCurrentMult).toFixed(2));
+        document.getElementById("minesMultText").textContent = minesCurrentMult.toFixed(2) + "x";
+        document.getElementById("minesWinText").textContent = "৳" + curWin.toFixed(2);
+        document.getElementById("minesCashoutBtn").textContent = "Cash Out ৳" + curWin.toFixed(2);
+      }
+    }
+
+    function cashoutMinesGame() {
+      if (!minesActive) return;
+      minesActive = false;
+      const user = getUserObj();
+      const prize = Number((minesStake * minesCurrentMult).toFixed(2));
+      user.balance = Number((user.balance + prize).toFixed(2));
+      saveState(state);
+      refreshShellUI();
+      document.getElementById("playBalance").textContent = user.balance.toFixed(2);
+
+      document.getElementById("minesStakeWrap").classList.remove("hidden");
+      document.getElementById("minesStartBtn").classList.remove("hidden");
+      document.getElementById("minesCashoutBtn").classList.add("hidden");
+
+      const msgEl = document.getElementById("playResultMsg");
+      msgEl.style.color = "var(--emerald)";
+      msgEl.textContent = "Won ৳" + prize.toFixed(2) + " (" + minesCurrentMult.toFixed(2) + "x)";
+      recordGameTx(user.username, "Mines Win", prize, "Approved");
+    }
+
+    /* ইঞ্জিন ৪: Dice */
+    function updateDiceCalc() {
+      const target = Number(document.getElementById("diceRange").value);
+      document.getElementById("diceSliderVal").textContent = target;
+      document.getElementById("diceTargetLabel").textContent = target;
+      const winChance = 100 - target;
+      const mult = Number((95 / winChance).toFixed(2));
+      document.getElementById("dicePayoutLabel").textContent = "Multiplier: " + mult + "x (" + winChance + "% Chance)";
+    }
+
+    function playDiceGame() {
+      const user = getUserObj();
+      const amt = parseFloat(document.getElementById("diceBetAmount").value);
+      const target = Number(document.getElementById("diceRange").value);
+      const msgEl = document.getElementById("playResultMsg");
+
+      if (!amt || amt <= 0 || amt > user.balance) {
+        msgEl.style.color = "var(--crimson)";
+        msgEl.textContent = "Insufficient balance!";
+        return;
+      }
+
+      user.balance = Number((user.balance - amt).toFixed(2));
+      const roll = Math.floor(Math.random() * 100) + 1;
+      document.getElementById("diceResultNum").textContent = roll < 10 ? "0" + roll : roll;
+
+      const winChance = 100 - target;
+      const mult = Number((95 / winChance).toFixed(2));
+
+      if (roll > target) {
+        const prize = Number((amt * mult).toFixed(2));
+        user.balance = Number((user.balance + prize).toFixed(2));
+        msgEl.style.color = "var(--emerald)";
+        msgEl.textContent = "Rolled " + roll + " • Won ৳" + prize.toFixed(2);
+        recordGameTx(user.username, "Dice Win", prize, "Approved");
+      } else {
+        msgEl.style.color = "var(--crimson)";
+        msgEl.textContent = "Rolled " + roll + " • Lost ৳" + amt.toFixed(2);
+        recordGameTx(user.username, "Dice", -amt, "Completed");
+      }
+
+      saveState(state);
+      refreshShellUI();
+      document.getElementById("playBalance").textContent = user.balance.toFixed(2);
+    }
+
+    /* ইঞ্জিন ৫: Color & Number Prediction */
+    function renderColorNumbers() {
+      const box = document.getElementById("colorNumGrid");
+      let html = "";
+      for (let i = 0; i <= 9; i++) {
+        html += `<button class="num-pill ${selectedNumber === i ? 'selected' : ''}" onclick="selectNumberChoice(${i})">${i}</button>`;
+      }
+      box.innerHTML = html;
+    }
+
+    function selectColorChoice(color, el) {
+      selectedColor = color;
+      selectedNumber = null;
+      document.querySelectorAll(".color-choice").forEach(c => c.classList.remove("selected"));
+      el.classList.add("selected");
+      renderColorNumbers();
+    }
+
+    function selectNumberChoice(num) {
+      selectedNumber = num;
+      document.querySelectorAll(".color-choice").forEach(c => c.classList.remove("selected"));
+      renderColorNumbers();
+    }
+
+    function playColorRound() {
+      const user = getUserObj();
+      const amt = parseFloat(document.getElementById("colorBetAmount").value);
+      const msgEl = document.getElementById("playResultMsg");
+
+      if (!amt || amt <= 0 || amt > user.balance) {
+        msgEl.style.color = "var(--crimson)";
+        msgEl.textContent = "Insufficient balance!";
+        return;
+      }
+
+      user.balance = Number((user.balance - amt).toFixed(2));
+      const winRate = Math.min(100, Math.max(0, Number(state.payouts.generalWinRate) || 50));
+      const isWin = Math.random() * 100 < winRate;
+
+      let mult = 2.0;
+      if (selectedNumber !== null) mult = 9.0;
+      else if (selectedColor === "Violet") mult = 4.5;
+
+      if (isWin) {
+        const prize = Number((amt * mult).toFixed(2));
+        user.balance = Number((user.balance + prize).toFixed(2));
+        msgEl.style.color = "var(--emerald)";
+        msgEl.textContent = "Matched! Won ৳" + prize.toFixed(2) + " (" + mult + "x)";
+        recordGameTx(user.username, "Color Win", prize, "Approved");
+      } else {
+        msgEl.style.color = "var(--crimson)";
+        msgEl.textContent = "No Match • Lost ৳" + amt.toFixed(2);
+        recordGameTx(user.username, "Color", -amt, "Completed");
+      }
+
+      saveState(state);
+      refreshShellUI();
+      document.getElementById("playBalance").textContent = user.balance.toFixed(2);
+    }
+
+    /* ইঞ্জিন ৬: Sports Match */
+    function selectSportOdd(team, odd, el) {
+      selectedSportTeam = team;
+      selectedSportOdd = odd;
+      document.querySelectorAll(".odd-pill").forEach(p => p.classList.remove("selected"));
+      el.classList.add("selected");
+    }
+
+    function playSportMatch() {
+      const user = getUserObj();
+      const amt = parseFloat(document.getElementById("sportBetAmount").value);
+      const msgEl = document.getElementById("playResultMsg");
+
+      if (!amt || amt <= 0 || amt > user.balance) {
+        msgEl.style.color = "var(--crimson)";
+        msgEl.textContent = "Insufficient balance!";
+        return;
+      }
+
+      user.balance = Number((user.balance - amt).toFixed(2));
+      const winRate = Math.min(100, Math.max(0, Number(state.payouts.generalWinRate) || 50));
+      const isWin = Math.random() * 100 < winRate;
+
+      if (isWin) {
+        const prize = Number((amt * selectedSportOdd).toFixed(2));
+        user.balance = Number((user.balance + prize).toFixed(2));
+        msgEl.style.color = "var(--emerald)";
+        msgEl.textContent = selectedSportTeam + " Won! +৳" + prize.toFixed(2);
+        recordGameTx(user.username, "Sports Win", prize, "Approved");
+      } else {
+        msgEl.style.color = "var(--crimson)";
+        msgEl.textContent = selectedSportTeam + " Lost • -৳" + amt.toFixed(2);
+        recordGameTx(user.username, "Sports", -amt, "Completed");
+      }
+
+      saveState(state);
+      refreshShellUI();
+      document.getElementById("playBalance").textContent = user.balance.toFixed(2);
+    }
+
+    function recordGameTx(username, label, amount, status) {
+      state.transactions.unshift({
+        id: "TX" + Date.now(),
+        username,
+        type: label,
+        method: "Game",
+        amount,
+        status,
+        date: new Date().toLocaleString()
+      });
+      saveState(state);
+    }
+
+    /* ডিপোজিট ও উইথড্র */
+    function submitDepositRequest() {
+      const user = getUserObj();
+      const method = document.getElementById("depMethod").value;
+      const amount = parseFloat(document.getElementById("depAmount").value);
+      const trxId = document.getElementById("depTrxId").value.trim();
+      const msg = document.getElementById("depMsg");
+
+      if (!amount || amount < Number(state.payments.minDeposit) || !trxId) {
+        msg.style.color = "var(--crimson)";
+        msg.textContent = "Minimum ৳" + state.payments.minDeposit + " and valid TrxID required.";
+        return;
+      }
+
+      state.transactions.unshift({
+        id: "DEP" + Date.now(),
+        username: user.username,
+        type: "Deposit",
+        method,
+        trxId,
+        amount,
+        status: "Pending",
+        date: new Date().toLocaleString()
+      });
+      saveState(state);
+
+      document.getElementById("depAmount").value = "";
+      document.getElementById("depTrxId").value = "";
+      msg.style.color = "var(--emerald)";
+      msg.textContent = "Deposit request submitted.";
+    }
+
+    function toggleWithdrawBox() {
+      document.getElementById("withdrawBox").classList.toggle("hidden");
+    }
+
+    function submitWithdrawRequest() {
+      const user = getUserObj();
+      const method = document.getElementById("wdMethod").value;
+      const number = document.getElementById("wdNumber").value.trim();
+      const amount = parseFloat(document.getElementById("wdAmount").value);
+      const msg = document.getElementById("wdMsg");
+
+      if (!number || !amount || amount <= 0 || amount > user.balance) {
+        msg.style.color = "var(--crimson)";
+        msg.textContent = "Invalid number or insufficient balance.";
+        return;
+      }
+
+      user.balance = Number((user.balance - amount).toFixed(2));
+      state.transactions.unshift({
+        id: "WD" + Date.now(),
+        username: user.username,
+        type: "Withdraw",
+        method,
+        account: number,
+        amount,
+        status: "Pending",
+        date: new Date().toLocaleString()
+      });
+      saveState(state);
+      refreshShellUI();
+      renderProfileView();
+      msg.style.color = "var(--emerald)";
+      msg.textContent = "Withdraw request sent.";
+    }
+
+    function renderProfileView() {
+      const user = getUserObj();
+      if (!user) return;
+      document.getElementById("profFullName").textContent = user.fullName;
+      document.getElementById("profUsername").textContent = user.username;
+      document.getElementById("profBalance").textContent = user.balance.toFixed(2);
+
+      const listEl = document.getElementById("userTxList");
+      const myTx = state.transactions.filter(t => t.username === user.username);
+      if (myTx.length === 0) {
+        listEl.innerHTML = `<div style="font-size:12px; color:var(--text-secondary);">No records yet.</div>`;
+        return;
+      }
+      listEl.innerHTML = myTx.map(t => `
+        <div class="tx-row">
+          <div>
+            <strong>${t.type}</strong> (${t.method})<br/>
+            <span style="color:var(--text-secondary);">${t.date}</span>
+          </div>
+          <div style="text-align:right;">
+            <div>৳${Number(t.amount).toFixed(2)}</div>
+            <span class="status-${t.status.toLowerCase()}">${t.status}</span>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    /* অ্যাডমিন প্যানেল */
+    function openAdminGate() {
+      document.getElementById("adminPassInput").value = "";
+      document.getElementById("adminGateMsg").textContent = "";
+      navigate("admin-gate");
+    }
+
+    function verifyAdminPassword() {
+      const entered = document.getElementById("adminPassInput").value;
+      if (entered === state.adminPassword) {
+        populateAdminInputs();
+        renderAdminRequests();
+        renderAdminUsers();
+        renderAdminGamesList();
+        navigate("admin-panel");
+      } else {
+        document.getElementById("adminGateMsg").textContent = "Incorrect password.";
+      }
+    }
+
+    function exitAdminPanel() {
+      navigate(getUserObj() ? "home" : "auth");
+    }
+
+    function switchAdminTab(tabKey, btnEl) {
+      ["requests", "payouts", "payments", "content", "users"].forEach(k => {
+        document.getElementById("admin-tab-" + k).classList.add("hidden");
+      });
+      document.getElementById("admin-tab-" + tabKey).classList.remove("hidden");
+      document.querySelectorAll(".admin-pill").forEach(p => p.classList.remove("active"));
+      if (btnEl) btnEl.classList.add("active");
+    }
+
+    function populateAdminInputs() {
+      document.getElementById("admCrashMax").value = state.payouts.crashMaxReach;
+      document.getElementById("admSlotWinRate").value = state.payouts.slotWinRate;
+      document.getElementById("admSlotMultiplier").value = state.payouts.slotWinMultiplier;
+      document.getElementById("admMinesBombs").value = state.payouts.minesBombs;
+      document.getElementById("admGeneralWinRate").value = state.payouts.generalWinRate;
+
+      document.getElementById("admBkash").value = state.payments.bkash;
+      document.getElementById("admNagad").value = state.payments.nagad;
+      document.getElementById("admMinDeposit").value = state.payments.minDeposit;
+
+      document.getElementById("admBannerTitle").value = state.content.title;
+      document.getElementById("admBannerSub").value = state.content.subtitle;
+      document.getElementById("admTicker").value = state.content.ticker;
+      document.getElementById("admNewPass").value = state.adminPassword;
+    }
+
+    function renderAdminRequests() {
+      const box = document.getElementById("adminRequestsList");
+      const reqs = state.transactions.filter(t => t.type === "Deposit" || t.type === "Withdraw");
+      if (reqs.length === 0) {
+        box.innerHTML = `<div style="font-size:12px; color:var(--text-secondary);">No pending requests.</div>`;
+        return;
+      }
+      box.innerHTML = reqs.map(t => `
+        <div class="tx-row">
+          <div>
+            <strong>${t.username}</strong> • ${t.type} (${t.method})<br/>
+            <span style="color:var(--gold-light);">৳${Number(t.amount).toFixed(2)}</span>
+            ${t.trxId ? ` • Trx: ${t.trxId}` : ""}
+            ${t.account ? ` • Ac: ${t.account}` : ""}
+          </div>
+          <div style="display:flex; gap:5px;">
+            ${t.status === "Pending" ? `
+              <button class="btn-green" onclick="decideRequest('${t.id}', 'Approved')">Approve</button>
+              <button class="btn-red" onclick="decideRequest('${t.id}', 'Rejected')">Reject</button>
+            ` : `<span class="status-${t.status.toLowerCase()}">${t.status}</span>`}
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function decideRequest(txId, decision) {
+      const tx = state.transactions.find(t => t.id === txId);
+      if (!tx || tx.status !== "Pending") return;
+      const targetUser = state.users.find(u => u.username === tx.username);
+
+      if (decision === "Approved" && tx.type === "Deposit" && targetUser) {
+        targetUser.balance = Number((targetUser.balance + Number(tx.amount)).toFixed(2));
+      } else if (decision === "Rejected" && tx.type === "Withdraw" && targetUser) {
+        targetUser.balance = Number((targetUser.balance + Number(tx.amount)).toFixed(2));
+      }
+
+      tx.status = decision;
+      saveState(state);
+      refreshShellUI();
+      renderAdminRequests();
+      renderAdminUsers();
+    }
+
+    function savePayoutSettings() {
+      state.payouts.crashMaxReach = parseFloat(document.getElementById("admCrashMax").value) || 2.5;
+      state.payouts.slotWinRate = parseFloat(document.getElementById("admSlotWinRate").value) || 0;
+      state.payouts.slotWinMultiplier = parseFloat(document.getElementById("admSlotMultiplier").value) || 2.5;
+      state.payouts.minesBombs = parseInt(document.getElementById("admMinesBombs").value, 10) || 4;
+      state.payouts.generalWinRate = parseFloat(document.getElementById("admGeneralWinRate").value) || 50;
+      saveState(state);
+      document.getElementById("payoutSaveMsg").textContent = "Saved!";
+    }
+
+    function savePaymentSettings() {
+      state.payments.bkash = document.getElementById("admBkash").value.trim();
+      state.payments.nagad = document.getElementById("admNagad").value.trim();
+      state.payments.minDeposit = parseFloat(document.getElementById("admMinDeposit").value) || 100;
+      saveState(state);
+      refreshShellUI();
+      document.getElementById("paySaveMsg").textContent = "Saved!";
+    }
+
+    function saveContentSettings() {
+      state.content.title = document.getElementById("admBannerTitle").value.trim() || state.content.title;
+      state.content.subtitle = document.getElementById("admBannerSub").value.trim() || state.content.subtitle;
+      state.content.ticker = document.getElementById("admTicker").value.trim() || state.content.ticker;
+      const newPass = document.getElementById("admNewPass").value.trim();
+      if (newPass) state.adminPassword = newPass;
+      saveState(state);
+      refreshShellUI();
+      document.getElementById("contentSaveMsg").textContent = "Saved!";
+    }
+
+    function addNewGame() {
+      const name = document.getElementById("newGameName").value.trim();
+      const engine = document.getElementById("newGameEngine").value;
+      if (!name) return;
+
+      const map = {
+        crash: { cat: "crash", art: "art-aviator", icon: "✈️", provider: "bm77 Crash" },
+        slot: { cat: "slots", art: "art-slots", icon: "👑", provider: "bm77 Slots" },
+        mines: { cat: "casino", art: "art-mines", icon: "💣", provider: "bm77 Originals" },
+        dice: { cat: "casino", art: "art-dice", icon: "🎲", provider: "bm77 Originals" },
+        color: { cat: "casino", art: "art-color", icon: "🎯", provider: "bm77 Fast" },
+        sports: { cat: "sports", art: "art-sports", icon: "🏏", provider: "bm77 Sports" }
+      };
+
+      const cfg = map[engine] || map.slot;
+      state.games.push({
+        id: Date.now(),
+        name,
+        provider: cfg.provider,
+        cat: cfg.cat,
+        engine,
+        art: cfg.art,
+        icon: cfg.icon
+      });
+      saveState(state);
+      document.getElementById("newGameName").value = "";
+      renderAdminGamesList();
+      renderGamesGrid();
+    }
+
+    function deleteGame(gameId) {
+      state.games = state.games.filter(g => g.id !== gameId);
+      saveState(state);
+      renderAdminGamesList();
+      renderGamesGrid();
+    }
+
+    function renderAdminGamesList() {
+      const box = document.getElementById("adminGamesList");
+      box.innerHTML = state.games.map(g => `
+        <div class="tx-row">
+          <span>${g.icon} <strong>${g.name}</strong> (${g.engine})</span>
+          <button class="btn-red" onclick="deleteGame(${g.id})">Delete</button>
+        </div>
+      `).join("");
+    }
+
+    function renderAdminUsers() {
+      const box = document.getElementById("adminUsersList");
+      box.innerHTML = state.users.map((u, idx) => `
+        <div class="tx-row">
+          <div>
+            <strong>${u.username}</strong> (${u.fullName})<br/>
+            <span style="color:var(--gold-light);">৳ ${u.balance.toFixed(2)}</span>
+          </div>
+          <div style="display:flex; gap:6px;">
+            <button class="btn-green" onclick="adjustUserBalance(${idx}, 100)">+100</button>
+            <button class="btn-red" onclick="adjustUserBalance(${idx}, -100)">-100</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function adjustUserBalance(userIdx, delta) {
+      const u = state.users[userIdx];
+      if (!u) return;
+      u.balance = Math.max(0, Number((u.balance + delta).toFixed(2)));
+      saveState(state);
+      refreshShellUI();
+      renderAdminUsers();
+    }
+
+    navigate(getUserObj() ? "home" : "auth");
+  </script>
+</body>
+</html>
